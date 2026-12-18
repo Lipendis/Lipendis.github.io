@@ -11,6 +11,8 @@
 <meta property="og:description" content="Small studio. Big little worlds. Bright, punchy mobile games for Android and iPhone.">
 <meta property="og:image" content="https://lipendis.github.io/assets/img/og-image.jpg">
 <meta property="og:url" content="https://lipendis.github.io/">
+<link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Lilita; src: url(assets/fonts/lilita-one.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Quicksand; src: url(assets/fonts/quicksand.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
@@ -29,6 +31,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; font: 600 18px/1.55 Quicksand, sans-serif; color: var(--ink); background: var(--cream); }
 a { color: inherit; }
 img { display: block; }
+img[loading] { height: auto; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 
 .display {
@@ -102,7 +105,7 @@ nav { display: flex; align-items: center; justify-content: space-between; positi
 .antillery .art { background: url(assets/img/antillery-feature-raw.webp) center / cover; min-height: 460px; }
 .antillery .body { padding: 34px 40px 40px; background: linear-gradient(180deg, #fff, #fff3dc); }
 .antillery .badge { background: linear-gradient(180deg, #ff6b6b, #d8323f); }
-.antillery .logo { width: 330px; max-width: 100%; margin: 12px 0 10px -8px; }
+.antillery .logo { width: 330px; height: auto; max-width: 100%; margin: 12px 0 10px -8px; }
 .antillery p { margin: 0 0 20px; }
 .antillery .chips li { background: var(--navy); color: #fff; }
 .antillery-shots { display: flex; gap: 22px; justify-content: center; margin: 60px 0 80px; }
@@ -146,6 +149,40 @@ nav { display: flex; align-items: center; justify-content: space-between; positi
 .tile h3 { font-family: Lilita; font-weight: 400; font-size: 26px; color: var(--gold1); margin: 0 0 8px; }
 .tile p { margin: 0; font-size: 17px; }
 
+/* Support: store listings link straight to #contact */
+.support {
+  position: relative; overflow: hidden; padding: 64px 0 110px;
+  background:
+    repeating-conic-gradient(from 0deg at 25% 45%, rgba(255,255,255,0.13) 0 6deg, transparent 6deg 18deg),
+    radial-gradient(circle at 25% 45%, #c9efff 0, transparent 45%),
+    linear-gradient(180deg, var(--sky1), var(--sky2));
+}
+.support-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; align-items: start; }
+.mail { position: relative; padding-top: 232px; }
+.mail-ant { position: absolute; top: 0; left: 50%; width: 230px; height: auto; transform: translateX(-50%); }
+.mail .card { position: relative; padding: 30px 32px 38px; background: linear-gradient(180deg, #fff, #fff3dc); }
+.mail h2 { font-size: 46px; line-height: 1; margin: 0 0 16px; }
+.mail p { margin: 0 0 14px; }
+.mail ul { margin: 0 0 22px; padding-left: 22px; }
+.mail .address { margin: 22px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.faq { display: grid; gap: 16px; }
+.faq details { background: linear-gradient(180deg, #fff, #eef6ff); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 22px;
+  font-family: Lilita; font-size: 22px; line-height: 1.2; cursor: pointer; list-style: none; border-radius: 19px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 38px; height: 38px; border: 3px solid var(--ink); border-radius: 12px;
+  --white: linear-gradient(#fff, #fff); --dark: linear-gradient(var(--ink), var(--ink)); --bar: 5px 15px;
+  background:
+    var(--white) center / 15px 5px no-repeat, var(--white) center / var(--bar) no-repeat,
+    var(--dark) center / 21px 11px no-repeat, var(--dark) center / var(--bar-edge, 11px 21px) no-repeat,
+    linear-gradient(180deg, var(--gold1), var(--gold2));
+}
+.faq details[open] summary::after { --bar: 0 0; --bar-edge: 0 0; }
+.faq p { margin: 0; padding: 0 22px 20px; font-size: 17px; }
+
 footer { background: #12163a; color: #9aa3d6; padding: 40px 0; font-size: 16px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
 footer nav a { color: #fff; margin-left: 22px; }
@@ -171,6 +208,15 @@ footer nav a { color: #fff; margin-left: 22px; }
   .gear .body, .bread .body { padding: 22px 20px 28px; }
   .btn { font-size: 19px; padding: 10px 20px 12px; }
   .about h2 { font-size: 40px; }
+  .support { padding: 48px 0 80px; }
+  .support .ribbon span { font-size: min(26px, 6.4vw); padding: 10px 24px 12px; }
+  .support-grid { grid-template-columns: minmax(0, 1fr); }
+  .mail { padding-top: 190px; }
+  .mail-ant { width: 190px; }
+  .mail .card { padding: 26px 22px 32px; }
+  .mail h2 { font-size: 38px; }
+  .faq summary { font-size: 19px; padding-left: 18px; }
+  .faq p { padding: 0 18px 18px; }
   footer nav a { margin: 0 18px 0 0; }
 }
 </style>
@@ -203,7 +249,7 @@ footer nav a { color: #fff; margin-left: 22px; }
       <div class="art" role="img" aria-label="Antillery: ants defend the castle wall against a giant beetle"></div>
       <div class="body">
         <span class="badge">NEW</span>
-        <img class="logo" src="assets/img/antillery-logo.webp" alt="Antillery">
+        <img class="logo" src="assets/img/antillery-logo.webp" width="700" height="279" alt="Antillery">
         <p>Bugs are coming, and only your ants stand between them and the castle. Draft a new build every run, collect 13 ants, and fight through 100 stages across five arenas.</p>
         <ul class="chips"><li>Tower defense</li><li>13 ants</li><li>100 stages</li><li>Endless mode</li></ul>
         <div class="btns">
@@ -214,11 +260,11 @@ footer nav a { color: #fff; margin-left: 22px; }
       </div>
     </article>
     <div class="antillery-shots">
-      <img src="assets/img/antillery-shot1.webp" alt="Antillery: stop the swarm" loading="lazy">
-      <img src="assets/img/antillery-shot2.webp" alt="Antillery: upgrade every run" loading="lazy">
-      <img src="assets/img/antillery-shot3.webp" alt="Antillery: collect 13 ants" loading="lazy">
-      <img src="assets/img/antillery-shot4.webp" alt="Antillery: open epic nests" loading="lazy">
-      <img src="assets/img/antillery-shot5.webp" alt="Antillery: 100 stages, 5 arenas" loading="lazy">
+      <img src="assets/img/antillery-shot1.webp" width="600" height="1300" alt="Antillery: stop the swarm" loading="lazy">
+      <img src="assets/img/antillery-shot2.webp" width="600" height="1300" alt="Antillery: upgrade every run" loading="lazy">
+      <img src="assets/img/antillery-shot3.webp" width="600" height="1300" alt="Antillery: collect 13 ants" loading="lazy">
+      <img src="assets/img/antillery-shot4.webp" width="600" height="1300" alt="Antillery: open epic nests" loading="lazy">
+      <img src="assets/img/antillery-shot5.webp" width="600" height="1300" alt="Antillery: 100 stages, 5 arenas" loading="lazy">
     </div>
 
     <div class="pair">
@@ -229,9 +275,9 @@ footer nav a { color: #fff; margin-left: 22px; }
           <p>Every puzzle you solve brings a broken-down car back to life. Swap and crush colourful gears, earn parts, and restore a whole garage of cars, from everyday rides to rare exotics.</p>
           <ul class="chips"><li>Match-3 puzzle</li><li>Car restoration</li></ul>
           <div class="shots">
-            <img src="assets/img/gearcrush-shot1.webp" alt="Gear Crush: help the mechanic" loading="lazy">
-            <img src="assets/img/gearcrush-shot2.webp" alt="Gear Crush: fix cars" loading="lazy">
-            <img src="assets/img/gearcrush-shot3.webp" alt="Gear Crush: expand your garage" loading="lazy">
+            <img src="assets/img/gearcrush-shot1.webp" width="480" height="853" alt="Gear Crush: help the mechanic" loading="lazy">
+            <img src="assets/img/gearcrush-shot2.webp" width="480" height="853" alt="Gear Crush: fix cars" loading="lazy">
+            <img src="assets/img/gearcrush-shot3.webp" width="480" height="853" alt="Gear Crush: expand your garage" loading="lazy">
           </div>
           <div class="btns">
             <a class="btn" href="https://play.google.com/store/apps/details?id=com.nextdio.gearcrush">GOOGLE PLAY</a>
@@ -250,9 +296,9 @@ footer nav a { color: #fff; margin-left: 22px; }
           <p>Plant wheat, fire up the oven and build the bakery empire of your dreams. Grow crops, unlock new recipes from rustic loaves to croissants and pizza, then hire chefs to run it all for you.</p>
           <ul class="chips"><li>Idle tycoon</li><li>Farm to bakery</li></ul>
           <div class="shots">
-            <img src="assets/img/breadfactory-shot1.webp" alt="Bread Factory: harvest them all" loading="lazy">
-            <img src="assets/img/breadfactory-shot2.webp" alt="Bread Factory: bake and sell" loading="lazy">
-            <img src="assets/img/breadfactory-shot3.webp" alt="Bread Factory: explore new lands" loading="lazy">
+            <img src="assets/img/breadfactory-shot1.webp" width="480" height="853" alt="Bread Factory: harvest them all" loading="lazy">
+            <img src="assets/img/breadfactory-shot2.webp" width="480" height="853" alt="Bread Factory: bake and sell" loading="lazy">
+            <img src="assets/img/breadfactory-shot3.webp" width="480" height="853" alt="Bread Factory: explore new lands" loading="lazy">
           </div>
           <div class="btns">
             <a class="btn green" href="https://play.google.com/store/apps/details?id=com.nextdio.breadfactory">GOOGLE PLAY</a>
@@ -275,7 +321,33 @@ footer nav a { color: #fff; margin-left: 22px; }
   </div>
 </section>
 
-<footer id="contact">
+<section class="support" id="contact">
+  <div class="wrap">
+    <div class="ribbon"><span>CONTACT &amp; SUPPORT</span></div>
+    <div class="support-grid">
+      <div class="mail">
+        <img class="mail-ant" src="assets/img/antillery-soldier.webp" width="700" height="1023" alt="">
+        <div class="card">
+          <h2 class="display">NEED A HAND?</h2>
+          <p>Stuck, missing a purchase, or found a bug in one of our games? Email us and include:</p>
+          <ul><li>The name of the game</li><li>Your phone model</li><li>What happened, with a screenshot if you can</li></ul>
+          <a class="btn" href="mailto:LipendisCompany@gmail.com?subject=Game%20support&amp;body=Game%3A%0APhone%20model%3A%0AWhat%20happened%3A%0A">EMAIL US</a>
+          <p class="address"><a href="mailto:LipendisCompany@gmail.com">LipendisCompany@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="faq">
+        <details open><summary>My purchase didn't arrive</summary><p>Check your connection, then close the game fully and open it again. If it is still missing, <a href="mailto:LipendisCompany@gmail.com">email us</a> with the store receipt and we will help.</p></details>
+        <details><summary>How do I restore my purchases?</summary><p>Sign in with the same store account you bought them with, then use Restore Purchases in the game, where available. This brings back permanent purchases such as ad removal. Used currency and other one-time items can't be restored.</p></details>
+        <details><summary>How do I get a refund?</summary><p>Refunds are handled by the store you bought from: <a href="https://support.apple.com/118223">App Store refunds</a> or <a href="https://support.google.com/googleplay/answer/2479637">Google Play refunds</a>.</p></details>
+        <details><summary>I lost my progress</summary><p>Unless a game has cloud saving, your progress is kept only on your device, so deleting the game or clearing its data erases it for good. If it disappeared without that, <a href="mailto:LipendisCompany@gmail.com">email us</a> and tell us what happened.</p></details>
+        <details><summary>The game crashes or won't open</summary><p>Update the game to the latest version and restart your phone. If that doesn't fix it, <a href="mailto:LipendisCompany@gmail.com">email us</a> with your phone model and what you were doing when it happened.</p></details>
+        <details><summary>How do I delete my data?</summary><p>Deleting the game removes the progress stored on your device. For accounts and cloud saves, use the delete option in the game if it has one, or <a href="mailto:LipendisCompany@gmail.com">email us</a> with your player ID and the game's name, and we will delete them within 30 days. More in our <a href="privacy.html#delete">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
   <div class="wrap">
     <span>© 2026 Lipendis Studios · <a href="mailto:LipendisCompany@gmail.com">LipendisCompany@gmail.com</a></span>
     <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
